@@ -31,7 +31,7 @@ Note: In a DOM environment, CoreUtils can be replaced with [`@sv443-network/user
   - 🟣 [`function decompress()`](./docs.md#function-decompress) - Decompresses the given string using the given algorithm and encoding
   - 🟣 [`function computeHash()`](./docs.md#function-computehash) - Computes a string's hash using the given algorithm
   - 🟣 [`function randomId()`](./docs.md#function-randomid) - Generates a random ID of the given length
-- [**DataStore:**](./docs.md#datastore) - Cross-platform, general-purpose, sync/async hybrid, JSON-serializable database:
+- [**DataStore:**](./docs.md#datastore) - Cross-platform, general-purpose, sync/async hybrid, JSON-serializable database infrastructure:
   - 🟧 [`class DataStore`](./docs.md#class-datastore) - The main class for the data store
     - 🔷 [`type DataStoreOptions`](./docs.md#type-datastoreoptions) - Options for the data store
     - 🔷 [`type DataMigrationsDict`](./docs.md#type-datamigrationsdict) - Dictionary of data migration functions
@@ -61,8 +61,11 @@ Note: In a DOM environment, CoreUtils can be replaced with [`@sv443-network/user
   - 🟧 [`class DatedError`](./docs.md#class-datederror) - Base error class with a `date` property
     - 🟧 [`class ChecksumMismatchError`](./docs.md#class-checksummismatcherror) - Error thrown when two checksums don't match
     - 🟧 [`class CustomError`](./docs.md#class-customerror) - Custom error with a configurable name for one-off situations
+    - 🟧 [`class DataLoadError`](./docs.md#class-dataloaderror) - Error while loading or fetching data
     - 🟧 [`class MigrationError`](./docs.md#class-migrationerror) - Error thrown in a failed data migration
     - 🟧 [`class ValidationError`](./docs.md#class-validationerror) - Error while validating data
+    - 🟧 [`class ScriptContextError`](./docs.md#class-scriptcontexterror) - Error related to execution context, like unsupported features
+    - 🟧 [`class NetworkError`](./docs.md#class-networkerror) - Generic networking error
 - [**Math:**](./docs.md#math)
   - 🟣 [`function bitSetHas()`](./docs.md#function-bitsethas) - Checks if a bit is set in a bitset
   - 🟣 [`function clamp()`](./docs.md#function-clamp) - Clamps a number between a given range
@@ -82,7 +85,6 @@ Note: In a DOM environment, CoreUtils can be replaced with [`@sv443-network/user
   - 🟣 [`function fetchAdvanced()`](./docs.md#function-fetchadvanced) - Wrapper around [`fetch()`](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API) with options like a timeout
     - 🔷 [`type FetchAdvancedOpts`](./docs.md#type-fetchadvancedopts) - Options for the [`fetchAdvanced()` function](./docs.md#function-fetchadvanced)
   - 🟣 [`function getListLength()`](./docs.md#function-getlistlength) - Returns the length of a [`ListLike` object](./docs.md#type-listlike)
-    - 🔷 [`type ListLike`](./docs.md#type-listlike) - Any value with a quantifiable `length`, `count` or `size` property
   - 🟣 [`function pauseFor()`](./docs.md#function-pausefor) - Pauses async execution for the given amount of time
   - 🟣 [`function pureObj()`](./docs.md#function-pureobj) - Applies an object's props to a null object (object without prototype chain) or just returns a new null object
   - 🟣 [`function getterifyObj()`](./docs.md#function-getterifyobj) - Turns an object's props into getters
@@ -91,6 +93,7 @@ Note: In a DOM environment, CoreUtils can be replaced with [`@sv443-network/user
   - 🟣 [`function createRecurringTask()`](./docs.md#function-createrecurringtask) - Similar to `setImmediateTimeoutLoop()`, but with many more ways of controlling execution.
     - 🔷 [`type RecurringTaskOptions`](./docs.md#type-recurringtaskoptions) - Options for the `createRecurringTask()` function.
   - 🟣 [`function scheduleExit()`](./docs.md#function-scheduleexit) - Schedules a process exit after the next event loop tick, to allow operations like IO writes to finish.
+  - 🟣 [`function getCallStack()`](./docs.md#function-getcallstack) - Returns the current call stack, starting at the caller of this function.
 - [**NanoEmitter:**](./docs.md#nanoemitter)
   - 🟧 [`class NanoEmitter`](./docs.md#class-nanoemitter) - Simple, lightweight event emitter class that can be used in both FP and OOP, inspired by [`EventEmitter` from `node:events`](https://nodejs.org/api/events.html#class-eventemitter), based on [`nanoevents`](https://npmjs.com/package/nanoevents)
     - 🔷 [`type NanoEmitterOptions`](./docs.md#type-nanoemitteroptions) - Options for the [`NanoEmitter` class](./docs.md#class-nanoemitter)
