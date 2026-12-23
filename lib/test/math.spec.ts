@@ -113,6 +113,9 @@ describe("math/digitCount", () => {
   it("Handles edge cases", () => {
     expect(digitCount(NaN)).toBe(NaN);
     expect(digitCount(Infinity)).toBe(Infinity);
+    expect(digitCount(-0.1)).toBe(2);
+    expect(digitCount(1e-2)).toBe(3);
+    expect(digitCount(-1e-2)).toBe(3);
   });
 });
 

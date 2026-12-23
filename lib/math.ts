@@ -31,7 +31,7 @@ export function clamp(value: number, min: number, max?: number): number {
  * @example ```ts
  * digitCount();            // NaN
  * digitCount(123);         // 3
- * digitCount(1.23);        // 3
+ * digitCount(-1.23);       // 3
  * digitCount(1.23, false); // 1
  * digitCount(Infinity);    // Infinity
  * ```
@@ -42,7 +42,7 @@ export function digitCount(num: number | Stringifiable, withDecimals = true): nu
   if(typeof num === "number" && isNaN(num))
     return NaN;
 
-  const [intPart, decPart] = num.toString().split(".");
+  const [intPart, decPart] = Math.abs(Number(num)).toString().split(".");
 
   const intDigits = intPart === "0"
     ? 1
