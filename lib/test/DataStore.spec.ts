@@ -5,7 +5,7 @@ import { BrowserStorageEngine } from "../engines/index.ts";
 import type { SerializableVal } from "../types.ts";
 import { DirectAccessDataStore } from "./DirectAccessDataStore.ts";
 import { randomId } from "../crypto.ts";
-import { MigrationError } from "../Errors.ts";
+import { DataLoadError, MigrationError } from "../Errors.ts";
 
 //#region >> tests
 
@@ -94,6 +94,7 @@ describe("DataStore", () => {
       migrations: {
         2: (oldData: Record<string, unknown>) => ({ ...oldData, c: 1 }),
       },
+      memoryCache: false,
     });
 
     const data1 = await secondStore.loadData();
@@ -103,7 +104,7 @@ describe("DataStore", () => {
     expect(data1.c).toBe(1);
 
     await secondStore.saveDefaultData();
-    const data2 = secondStore.getData();
+    const data2 = await secondStore.loadData();
 
     expect(data2.a).toBe(-1337);
     expect(data2.b).toBe(-1337);
@@ -741,5 +742,28 @@ describe("DataStore", () => {
     expect(errCb).toHaveBeenCalledOnce();
     expect(errCb.mock.calls[0]![0]).toBeInstanceOf(Error);
     expect(setDefaultCb).not.toHaveBeenCalled();
+  });
+
+  //#region pedantic
+
+  it("Pedantic loads throw errors", async () => {
+    class FailingEngine extends DataStoreEngine {
+      public async getValue<TValue extends SerializableVal = string>(_name: string, defaultValue: TValue): Promise<string | TValue> {
+        return defaultValue;
+      }
+      public async setValue(_name: string, _value: SerializableVal): Promise<void> {}
+      public async deleteValue(_name: string): Promise<void> {}
+    }
+
+    const store = new DataStore({
+      id: "pedantic-test",
+      defaultData: { foo: "bar" },
+      formatVersion: 0,
+      engine: new FailingEngine(),
+      compressionFormat: null,
+      pedanticDataLoad: true,
+    });
+
+    await expect(store.loadData()).rejects.toThrowError(DataLoadError);
   });
 });

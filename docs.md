@@ -81,8 +81,11 @@ Warning emojis (⚠️) denote special cautions or important notes that you shou
     - 🟧 [`class DatedError`](#class-datederror) - Base error class with a `date` property
       - 🟧 [`class ChecksumMismatchError`](#class-checksummismatcherror) - Error thrown when two checksums don't match
       - 🟧 [`class CustomError`](#class-customerror) - Custom error with a configurable name for one-off situations
+      - 🟧 [`class DataLoadError`](#class-dataloaderror) - Error while loading or fetching data
       - 🟧 [`class MigrationError`](#class-migrationerror) - Error thrown in a failed data migration
       - 🟧 [`class ValidationError`](#class-validationerror) - Error while validating data
+      - 🟧 [`class ScriptContextError`](#class-scriptcontexterror) - Error related to execution context, like unsupported features
+      - 🟧 [`class NetworkError`](#class-networkerror) - Generic networking error
   - [**Math:**](#math)
     - 🟣 [`function bitSetHas()`](#function-bitsethas) - Checks if a bit is set in a bitset
     - 🟣 [`function clamp()`](#function-clamp) - Clamps a number between a given range
@@ -932,6 +935,7 @@ It has the following properties:
 | `encodeData?` | `[format: string, encode: (data: string) => string \| Promise<string>]` | (Optional, but required when `decodeData` is also set and disallowed when `compressionFormat` is set) Tuple of format identifier and function that encodes the data before saving - you can use [`compress()`](#function-compress) here to save space at the cost of a little bit of performance |
 | `decodeData?` | `[format: string, decode: (data: string) => string \| Promise<string>]` | (Optional, but required when `encodeData` is also set and disallowed when `compressionFormat` is set) Tuple of format identifier and function that decodes the data when loading - you can use [`decompress()`](#function-decompress) here to decode the data that was previously compressed with [compress()](#function-compress) |
 | `keyPrefix?` | `string` | (Optional) A string that is prefixed to all keys when saving to or loading from persistent storage. By default, it is `__ds-` but it can also be set to an empty string for disabling the prefix. Note that this will make data previously saved with a different prefix inaccessible, so it should probably only be set once when the data store is first created and then never changed, unless the data is volatile enough to be lost without problems. |
+| `pedanticDataLoad?` | `boolean` | (Optional) Enable this if you want to make failed calls to `getData()` and `loadData()` throw an error instead of returning `defaultData` |
 
 <br>
 
@@ -2242,6 +2246,24 @@ This is useful for one-off custom errors where creating a whole class for a cust
 
 <br>
 
+### `class DataLoadError`
+Inheritance:
+```ts
+class DataLoadError
+  extends DatedError
+    extends Error;
+```
+
+Signature:
+```ts
+new DataLoadError(message: string, options?: { cause?: Error });
+```
+
+Error while loading data.  
+This error may be thrown by [`DataStore.loadData()`](#datastoreloaddata), [`DataStore.getData()`](#datastoregetdata) and [`DataStoreSerializer.loadStoresData()`](#datastoreserializerloadstoresdata), if the store's `pedanticDataLoad` option is enabled.
+
+<br>
+
 ### `class MigrationError`
 Inheritance:
 ```ts
@@ -2274,8 +2296,40 @@ new ValidationError(message: string, options?: { cause?: Error });
 ```
   
 Error while validating data.  
-<!-- TODO: -->
-<!-- This error may be thrown by the [`TieredCache` constructor](#class-tieredcache) if the options object contain errors. -->
+
+<br>
+
+### `class ScriptContextError`
+Inheritance:
+```ts
+class ScriptContextError
+  extends DatedError
+    extends Error;
+```
+
+Signature:
+```ts
+new ScriptContextError(message: string, options?: { cause?: Error });
+```
+
+Error related to script context (e.g. trying to access APIs that aren't supported by the executing JS engine).
+
+<br>
+
+### `class NetworkError`
+Inheritance:
+```ts
+class NetworkError
+  extends DatedError
+    extends Error;
+```
+
+Signature:
+```ts
+new NetworkError(message: string, options?: { cause?: Error });
+```
+
+Error related to networking.
 
 <br><br>
 

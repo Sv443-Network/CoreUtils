@@ -40,4 +40,5 @@ try {
 }
 catch(err) {
   console.error(styleText("red", `Encountered error while fixing .d.ts files in ${styleText("reset", `'${dtsPath}'`)}:\n`), err);
+  setImmediate(() => process.exit(1));
 }

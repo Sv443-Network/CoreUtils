@@ -3,7 +3,7 @@
  * This module contains the DataStore class, which is a general purpose, sync and async persistent database for JSON-serializable data - [see the documentation for more info](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#class-datastore)
  */
 
-import { DatedError, MigrationError } from "./Errors.ts";
+import { DataLoadError, DatedError, MigrationError } from "./Errors.ts";
 import type { DataStoreEngine, DataStoreEngineDSOptions } from "./DataStoreEngine.ts";
 import type { LooseUnion, Prettify, SerializableVal } from "./types.ts";
 import { compress, decompress } from "./crypto.ts";
@@ -81,6 +81,8 @@ export type DataStoreOptions<TData extends DataStoreData, TMemCache extends bool
     keyPrefix?: string;
     /** Options for the internal NanoEmitter instance. */
     nanoEmitterOptions?: NanoEmitterOptions;
+    /** Enable this if you want to make failed calls to `getData()` and `loadData()` throw an error instead of returning `defaultData` */
+    pedanticDataLoad?: boolean;
   }
   & (
     // make sure that encodeData and decodeData are *both* either defined or undefined
@@ -210,7 +212,7 @@ export class DataStore<TData extends DataStoreData, TMemCache extends boolean = 
     this.formatVersion = opts.formatVersion;
     this.defaultData = opts.defaultData;
     this.memoryCache = (opts.memoryCache ?? true) as TMemCache;
-    this.cachedData = this.memoryCache ? opts.defaultData : {} as TData;
+    this.cachedData = this.memoryCache && opts.pedanticDataLoad !== true ? opts.defaultData : {} as TData;
     this.migrations = opts.migrations;
     if(opts.migrateIds)
       this.migrateIds = Array.isArray(opts.migrateIds) ? opts.migrateIds : [opts.migrateIds];
@@ -302,12 +304,19 @@ export class DataStore<TData extends DataStoreData, TMemCache extends boolean = 
       const storedDataRaw = await this.engine.getValue(`${this.keyPrefix}${this.id}-dat`, null);
       const storedFmtVer = Number(await this.engine.getValue(`${this.keyPrefix}${this.id}-ver`, NaN));
 
-      // save default if no data is found
+      // save default if no data is found, or throw error if pedantic
       if((typeof storedDataRaw !== "string" && typeof storedDataRaw !== "object") || storedDataRaw === null || isNaN(storedFmtVer)) {
-        await this.saveDefaultData(false);
-        const data = this.engine.deepCopy(this.defaultData);
-        this.emitEvent("loadData", data);
-        return data;
+        if(this.options.pedanticDataLoad) {
+          const err = new DataLoadError(`Persistent storage for pedantically loaded DataStore with ID '${this.id}' is empty. To initialize the store, call 'saveDefaultData()' first.`);
+          this.emitEvent("error", err);
+          throw err;
+        }
+        else {
+          await this.saveDefaultData(false);
+          const data = this.engine.deepCopy(this.defaultData);
+          this.emitEvent("loadData", data);
+          return data;
+        }
       }
 
       const storedData = storedDataRaw ?? JSON.stringify(this.defaultData);
@@ -333,10 +342,14 @@ export class DataStore<TData extends DataStoreData, TMemCache extends boolean = 
     }
     catch(err) {
       const error = err instanceof Error ? err : new Error(String(err));
-      console.warn("Error while parsing JSON data, resetting it to the default value.", err);
-      this.emitEvent("error", error);
-      await this.saveDefaultData();
-      return this.defaultData;
+      if(!this.options.pedanticDataLoad && !(err instanceof DataLoadError)) {
+        console.warn("Error while parsing JSON data, resetting it to the default value.", err);
+        this.emitEvent("error", error);
+        await this.saveDefaultData();
+        return this.defaultData;
+      }
+      else
+        throw error;
     }
   }
 

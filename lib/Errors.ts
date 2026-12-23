@@ -29,6 +29,14 @@ export class CustomError extends DatedError {
   }
 }
 
+/** Error while loading data - extends {@linkcode DatedError} */
+export class DataLoadError extends DatedError {
+  constructor(message: string, options?: ErrorOptions) {
+    super(message, options);
+    this.name = "DataLoadError";
+  }
+}
+
 /** Error while migrating data - extends {@linkcode DatedError} */
 export class MigrationError extends DatedError {
   constructor(message: string, options?: ErrorOptions) {

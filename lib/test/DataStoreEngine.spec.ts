@@ -58,8 +58,14 @@ describe("FileStorageEngine", () => {
       throw e;
     }
     finally {
-      await engine.deleteStorage?.();
-      await engine2.deleteStorage?.();
+      try {
+        await engine.deleteStorage?.();
+      }
+      catch {}
+      try {
+        await engine2.deleteStorage?.();
+      }
+      catch {}
     }
   });
 
