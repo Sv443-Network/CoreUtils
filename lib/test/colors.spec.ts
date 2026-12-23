@@ -36,6 +36,7 @@ describe("colors/rgbToHex", () => {
     expect(rgbToHex(255, 0, 0, undefined, false, false)).toBe("ff0000");
     expect(rgbToHex(255, 0, 127, 0.5, false, false)).toBe("ff007f80");
     expect(rgbToHex(0, 0, 0, 1)).toBe("#000000ff");
+    expect(rgbToHex(255, 0, 0, 0)).toBe("#ff000000");
   });
 
   it("Handles special values as expected", () => {
@@ -44,7 +45,6 @@ describe("colors/rgbToHex", () => {
   });
 
   it("Works as expected with invalid input", () => {
-    expect(rgbToHex(0, 0, 0, 0)).toBe("#000000");
     //@ts-ignore
     expect(rgbToHex(NaN, "ello", 0, -1)).toBe("#nannan0000");
   });
@@ -65,6 +65,7 @@ describe("colors/lightenColor", () => {
     // @ts-expect-error
     expect(() => lightenColor(undefined, 20)).toThrowError(TypeError);
     expect(() => lightenColor(String(Infinity), 20)).toThrowError(TypeError);
+    expect(lightenColor("#00000000", 10)).toBe("#00000000");
   });
 });
 
@@ -73,5 +74,9 @@ describe("colors/darkenColor", () => {
   it("Darkens a color by a given percentage", () => {
     // since both functions are the exact same but with a different sign, only one test is needed:
     expect(darkenColor("#1affe3", 50)).toBe(lightenColor("#1affe3", -50));
+  });
+
+  it("Handles edge cases", () => {
+    expect(darkenColor("rgba(255, 0, 0, .5)", 10)).toBe("rgba(229.5, 0, 0, 0.5)");
   });
 });

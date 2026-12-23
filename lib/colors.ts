@@ -29,7 +29,7 @@ export function darkenColor(color: string, percent: number, upperCase = false): 
   if(isHexCol)
     [r, g, b, a] = hexToRgb(color);
   else if(color.startsWith("rgb")) {
-    const rgbValues = color.match(/\d+(\.\d+)?/g)?.map(Number);
+    const rgbValues = color.match(/\d+\.\d+|\.\d+|\d+/g)?.map(Number);
     if(!rgbValues)
       throw new TypeError("Invalid RGB/RGBA color format");
     [r, g, b, a] = rgbValues as [number, number, number, number?];
@@ -87,5 +87,5 @@ export function lightenColor(color: string, percent: number, upperCase = false):
 export function rgbToHex(red: number, green: number, blue: number, alpha?: number, withHash = true, upperCase = false): string {
   const toHexVal = (n: number): string =>
     clamp(Math.round(n), 0, 255).toString(16).padStart(2, "0")[(upperCase ? "toUpperCase" : "toLowerCase")]();
-  return `${withHash ? "#" : ""}${toHexVal(red)}${toHexVal(green)}${toHexVal(blue)}${alpha ? toHexVal(alpha * 255) : ""}`;
+  return `${withHash ? "#" : ""}${toHexVal(red)}${toHexVal(green)}${toHexVal(blue)}${typeof alpha === "number" ? toHexVal(alpha * 255) : ""}`;
 }
