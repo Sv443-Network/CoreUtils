@@ -29,7 +29,7 @@ export function darkenColor(color: string, percent: number, upperCase = false): 
   if(isHexCol)
     [r, g, b, a] = hexToRgb(color);
   else if(color.startsWith("rgb")) {
-    const rgbValues = color.match(/\d+\.\d+|\.\d+|\d+/g)?.map(Number);
+    const rgbValues = color.match(/\d+(?:\.\d+)?|\.\d+/g)?.map(Number);
     if(!rgbValues)
       throw new TypeError("Invalid RGB/RGBA color format");
     [r, g, b, a] = rgbValues as [number, number, number, number?];
