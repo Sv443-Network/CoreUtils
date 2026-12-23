@@ -85,6 +85,8 @@ describe("misc/insertValues", () => {
     expect(insertValues("a:%1,b:%2,c:%3", "A", "B", "C")).toBe("a:A,b:B,c:C");
     expect(insertValues("a:%1,b:%2,c:%3", "A", 2, true)).toBe("a:A,b:2,c:true");
     expect(insertValues("a:%1,b:%2,c:%3", { toString: () => "[A]" }, {})).toBe("a:[A],b:[object Object],c:%3");
+    const hexChars = "0 1 2 3 4 5 6 7 8 9 a b c d e f";
+    expect(insertValues("%1 %2 %3 %4 %5 %6 %7 %8 %9 %10 %11 %12 %13 %14 %15 %16", ...hexChars.split(" "))).toBe(hexChars);
   });
 });
 

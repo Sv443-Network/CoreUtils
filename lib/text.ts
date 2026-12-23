@@ -100,7 +100,7 @@ export function createProgressBar(percentage: number, barLength: number, chars: 
  * @param values The values to insert, in order, starting at `%1`
  */
 export function insertValues(input: string, ...values: Stringifiable[]): string {
-  return input.replace(/%\d/gm, (match) => {
+  return input.replace(/%\d+/gm, (match) => {
     const argIndex = Number(match.substring(1)) - 1;
     return (values[argIndex] ?? match)?.toString();
   });
