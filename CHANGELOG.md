@@ -1,5 +1,19 @@
 # @sv443-network/coreutils
 
+## 3.10.0
+
+### Minor Changes
+
+- cb67e82: Added the option `pedanticDataLoad` to `DataStore` to make the methods `loadData()` and `getData()` throw errors instead of falling back to `defaultData`.
+- cb67e82: Added the new `DatedError` subclass `DataLoadError`, thrown when pedantically loaded `DataStore` instances fail to load data.
+
+### Patch Changes
+
+- 2ce2394: Fixed `insertValues()` not working with more than 9 values.
+- 3ad0820: Fixed `lightenColor()`, `darkenColor()` and `rgbToHex()` not preserving fully transparent alpha channels and misinterpreting decimal values without a `0` prefix.
+- 135d768: Fixed `digitCount()` returning `-Infinity` when presented with negative values or scientific notation (e.g. `1e-5`)
+- fa43514: `FileStorageEngine`'s `writeFile()` and `deleteStorage()` will no longer swallow errors.
+
 ## 3.9.0
 
 ### Minor Changes
