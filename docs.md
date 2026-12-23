@@ -2031,6 +2031,8 @@ This is especially useful when dealing with events that fire rapidly, like "scro
 This function works in the same way as the [`Debouncer` class](#class-debouncer), but is a more convenient wrapper for less complex use cases.  
 Still, you will have access to the created Debouncer instance via the `debouncer` prop on the returned function should you need it.  
   
+Note: every time the `debounce()` function is called, a new `Debouncer` instance gets created. So in order to use it in listeners, create an instance by calling this function *once*, then repeatedly calling its *return value*. Also refer to the example below.  
+  
 If `timeout` is not provided, it will default to 200 milliseconds.  
 If `type` isn't provided, it will default to `"immediate"`.  
 Use `nanoEmitterOptions` to customize the behavior of the inherited NanoEmitter methods. Refer to the [type `NanoEmitterOptions`](#type-nanoemitteroptions) for more information.  
@@ -2053,9 +2055,13 @@ See the below diagram for a visual representation of the different types.
 import { debounce } from "@sv443-network/coreutils";
 
 // simple example:
-window.addEventListener("resize", debounce((evt) => {
+
+// Note: it's important to create one debounced function instance that will be shared across calls.
+// Recreating Debouncer instances by calling debounce() on every event listener callback will bypass any sort of debouncing.
+const debouncedResizeListener = debounce((evt) => {
   console.log("Resized to:", window.innerWidth, "x", window.innerHeight);
-}));
+});
+window.addEventListener("resize", debouncedResizeListener);
 
 // or if you need access to the Debouncer instance:
 
