@@ -6,34 +6,62 @@
 
   // requires extension: fabiospampinato.vscode-highlight
   "highlight.regexes": {
-    "(TODO(\\((\\s|\\d|\\w|[,.-_+*&])+\\))?:?)": { // TODO: or TODO or TODO(xy): but not todo or todo:
-      "backgroundColor": "#ed0",
-      "color": "black",
-      "overviewRulerColor": "#ed0",
-    },
-    "((//\\s*|/\\*\\s*)?#region ([^\\S\\r\\n]*[\\(\\)\\<\\>\\w,.\\-_&+#*'\"/:]+)*)": { //#region test: (abc):
-      "backgroundColor": "#5df",
-      "color": "#000",
-      "overviewRulerColor": "#5df",
-    },
-    "((<!--\\s*)?</?\\{\\{[A-Z_-]+\\}\\}>(\\s*-->)?)": { // <!-- <{{FOO}}> --> and <!-- </{{FOO}}> --> or <{{BAR}}> and </{{BAR}}>
-      "backgroundColor": "#9af",
-      "overviewRulerColor": "#9af",
-      "color": "#000",
-    },
-    "(#?(DEBUG|DBG)#?)": { // #DEBUG or DEBUG or #DBG or #DBG#
-      "backgroundColor": "#ff0",
-      "color": "blue",
-      "overviewRulerColor": "#ff0",
-    },
-    "(IMPORTANT:)": { // IMPORTANT:
-      "backgroundColor": "#a22",
-      "color": "#fff",
-    },
-    "(FIXME:)": { // FIXME:
-      "backgroundColor": "#a22",
-      "color": "#fff",
-      "overviewRulerColor": "#752020",
-    },
+    "(TODO(\\((\\s|\\d|\\w|[,.-_+*&])+\\))?:?)": [ // TODO: or TODO or TODO(xy): but not todo or todo:
+      {
+        "backgroundColor": "#ed0",
+        "color": "black",
+        "overviewRulerColor": "#ed0",
+      },
+    ],
+    "((//\\s*|/\\*\\s*)?#region ([^\\S\\r\\n]*[<>\\[\\]\\(\\)\\w,.:;\\|\\-_&@$%§?!~+#*'\"/\\\\]+)*)": [ //#region foo: (@bar):
+      {
+        "backgroundColor": "#35b5d0",
+        "color": "#000",
+        "overviewRulerColor": "#35b5d0",
+      },
+    ],
+    "((<!--\\s*)?</?\\{\\{[A-Z_-]+\\}\\}>(\\s*-->)?)": [ // <!-- <{{FOO}}> --> and <!-- </{{FOO}}> --> or <{{BAR}}> and </{{BAR}}>
+      {
+        "backgroundColor": "#9af",
+        "overviewRulerColor": "#9af",
+        "color": "#000",
+      },
+    ],
+    "(#?(DEBUG|DBG)#?)": [ // #DEBUG or DEBUG or #DBG or #DBG#
+      {
+        "backgroundColor": "#ff0",
+        "color": "blue",
+        "overviewRulerColor": "#ff0",
+      },
+    ],
+    "(IMPORTANT:)": [ // IMPORTANT:
+      {
+        "backgroundColor": "#a24",
+        "color": "#fff",
+      },
+    ],
+    "(FIXME:)": [ // FIXME:
+      {
+        "backgroundColor": "#f43",
+        "color": "#000",
+        "overviewRulerColor": "#f43",
+      },
+    ],
+    "(__[\\w_]+__)": [ // __EXAMPLE_DEFINE__
+      {
+        "backgroundColor": "#fa3",
+        "color": "black",
+      },
+    ],
+    "(<\\$GH_EMOJI_URL:([\\w\\s._-]+)>)": [ // <$GH_EMOJI_URL:example>
+      {
+        "backgroundColor": "#fa3",
+        "color": "black",
+      },
+      {
+        "backgroundColor": "#ee1",
+        "color": "black",
+      },
+    ],
   },
 }
