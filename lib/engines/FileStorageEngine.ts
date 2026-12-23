@@ -71,22 +71,17 @@ export class FileStorageEngine<TData extends DataStoreData = DataStoreData> exte
   protected async writeFile(data: TData): Promise<void> {
     this.ensureDataStoreOptions();
 
-    try {
-      if(!fs)
-        fs = (await import("node:fs/promises"))?.default;
-      if(!fs)
-        throw new ScriptContextError("FileStorageEngine requires Node.js or Deno with Node compatibility (v1.31+)", { cause: new DatedError("'node:fs/promises' module not available") });
+    if(!fs)
+      fs = (await import("node:fs/promises"))?.default;
+    if(!fs)
+      throw new ScriptContextError("FileStorageEngine requires Node.js or Deno with Node compatibility (v1.31+)", { cause: new DatedError("'node:fs/promises' module not available") });
 
-      const path = typeof this.options.filePath === "string"
-        ? this.options.filePath
-        : this.options.filePath(this.dataStoreOptions.id, this.dataStoreOptions);
+    const path = typeof this.options.filePath === "string"
+      ? this.options.filePath
+      : this.options.filePath(this.dataStoreOptions.id, this.dataStoreOptions);
 
-      await fs.mkdir(path.slice(0, path.lastIndexOf(path.includes("/") ? "/" : "\\")), { recursive: true });
-      await fs.writeFile(path, await this.dataStoreOptions?.encodeData?.[1]?.(JSON.stringify(data)) ?? JSON.stringify(data, undefined, 2), "utf-8");
-    }
-    catch(err) {
-      console.error("Error writing file:", err);
-    }
+    await fs.mkdir(path.slice(0, path.lastIndexOf(path.includes("/") ? "/" : "\\")), { recursive: true });
+    await fs.writeFile(path, await this.dataStoreOptions?.encodeData?.[1]?.(JSON.stringify(data)) ?? JSON.stringify(data, undefined, 2), "utf-8");
   }
 
   //#region storage api
@@ -171,20 +166,15 @@ export class FileStorageEngine<TData extends DataStoreData = DataStoreData> exte
   public async deleteStorage(): Promise<void> {
     this.ensureDataStoreOptions();
 
-    try {
-      if(!fs)
-        fs = (await import("node:fs/promises"))?.default;
-      if(!fs)
-        throw new ScriptContextError("FileStorageEngine requires Node.js or Deno with Node compatibility (v1.31+)", { cause: new DatedError("'node:fs/promises' module not available") });
+    if(!fs)
+      fs = (await import("node:fs/promises"))?.default;
+    if(!fs)
+      throw new ScriptContextError("FileStorageEngine requires Node.js or Deno with Node compatibility (v1.31+)", { cause: new DatedError("'node:fs/promises' module not available") });
 
-      const path = typeof this.options.filePath === "string"
-        ? this.options.filePath
-        : this.options.filePath(this.dataStoreOptions.id, this.dataStoreOptions);
+    const path = typeof this.options.filePath === "string"
+      ? this.options.filePath
+      : this.options.filePath(this.dataStoreOptions.id, this.dataStoreOptions);
 
-      return await fs.unlink(path);
-    }
-    catch(err) {
-      console.error("Error deleting file:", err);
-    }
+    return await fs.unlink(path);
   }
 }
